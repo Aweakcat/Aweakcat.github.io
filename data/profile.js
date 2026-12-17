@@ -4,17 +4,17 @@ window.profile = {
   name: "羸弱喵",
   avatar: "images/avatar.jpg", // 照片放在 images 文件夹里。若叫 me.png，这里写 images/me.png
   fallback: "张", // 找不到照片时显示的字。填 "" 会自动取姓名第一个字
-  school: "XX 大学",
-  major: "计算机科学与技术",
-  grade: "大二",
-  direction: "前端开发",
+  school: "浙江大学",
+  major: "材料科学与工程",
+  grade: "硕士研究生",
+  direction: "半导体薄膜远程外延生长",
   greeting: "你好，我是",
   // {major}、{grade} 会替换成上面的值。也可把整句话换成自己的文字。
-  intro: "{major}专业{grade}学生，正在学习前端开发，喜欢把想法做成能用的网页。",
+  intro: "{major}专业{grade}学生，喜欢植物，想用网页记录自己的成长。",
   // 每个标签单独加引号，用英文逗号隔开。后两个标签可自由修改。
-  tags: ["{major}", "{grade}", "前端方向", "正在学 React"],
+  tags: ["{major}", "{grade}", "喜欢植物", "自我提升", "热爱生活"],
   title: "{name} · 学生主页",
   footer: "©  {name} · 个人主页",
-  projectButton: "看看我的项目",
+  projectButton: "看看我的植物",
   contactButton: "联系我",
 };

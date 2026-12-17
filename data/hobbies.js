@@ -18,7 +18,7 @@ window.hobbiesData = {
   nav: "兴趣",
   title: "兴趣爱好",
   subtitle: "",
-  intro: "除了写代码，我也喜欢摄影、打羽毛球，偶尔在博客里记录学习笔记。", // 这句话显示在“关于我”中
+  intro: "待补充", // 这句话显示在“关于我”中
   linkLabel: "查看详情 →",
   records: [
     // 在这里新增
