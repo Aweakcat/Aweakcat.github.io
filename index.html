@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>张三 · 个人主页</title>
+<title>羸弱喵 · 学生主页</title>
 <style>
 :root{
   --bg:#ffffff;
@@ -11,7 +11,8 @@
   --muted:#6b7280;
   --border:#e5e7eb;
   --accent:#2563eb;
-  --radius:10px;
+  --accent-soft:#eff6ff;
+  --radius:12px;
 }
 
 *{box-sizing:border-box}
@@ -26,7 +27,7 @@ body{
 }
 
 .container{
-  max-width:880px;
+  max-width:900px;
   margin:0 auto;
   padding:0 24px;
 }
@@ -40,17 +41,18 @@ body{
   border-bottom:1px solid var(--border);
 }
 .nav-inner{
-  max-width:880px;
+  max-width:900px;
   margin:0 auto;
   padding:14px 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
+  position:relative;
 }
 .logo{
   font-weight:700;
-  font-size:18px;
+  font-size:17px;
   color:var(--text);
   text-decoration:none;
 }
@@ -83,31 +85,84 @@ body{
 
 /* 首屏 */
 .hero{
-  padding:88px 0 56px;
+  padding:72px 0 52px;
 }
+.hero-inner{
+  display:flex;
+  gap:32px;
+  align-items:center;
+}
+
+/* 头像 */
+.avatar{
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:var(--accent-soft);
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.avatar-fallback{
+  display:none;
+  width:100%;
+  height:100%;
+  place-items:center;
+  font-size:38px;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+
 .eyebrow{
-  margin:0 0 10px;
+  margin:0 0 6px;
   color:var(--muted);
-  font-size:15px;
+  font-size:14.5px;
 }
 h1{
-  margin:0 0 14px;
-  font-size:clamp(2rem,5vw,3rem);
+  margin:0 0 12px;
+  font-size:clamp(1.9rem,4.5vw,2.6rem);
   line-height:1.2;
   letter-spacing:-.5px;
   font-weight:700;
 }
 .hero-desc{
-  max-width:560px;
-  margin:0 0 28px;
+  max-width:540px;
+  margin:0 0 18px;
   color:var(--muted);
-  font-size:16px;
+  font-size:15.5px;
 }
+
+/* 标签 */
+.tag-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:24px;
+}
+.tag{
+  display:inline-block;
+  font-size:12.5px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:#f3f4f6;
+  color:#4b5563;
+}
+.tag.accent{
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+
 .cta{
   display:flex;
   flex-wrap:wrap;
   gap:12px;
-  margin-bottom:24px;
 }
 .btn{
   display:inline-flex;
@@ -137,33 +192,20 @@ h1{
 .btn-ghost:hover{
   background:#f9fafb;
 }
-.socials{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  font-size:14px;
-}
-.socials a{
-  color:var(--muted);
-  text-decoration:none;
-}
-.socials a:hover{
-  color:var(--accent);
-}
 
 /* 区块 */
 .section{
-  padding:56px 0;
+  padding:52px 0;
   border-top:1px solid var(--border);
 }
 .section-title{
   margin:0 0 8px;
-  font-size:1.45rem;
+  font-size:1.4rem;
   font-weight:700;
   letter-spacing:-.3px;
 }
 .section-sub{
-  margin:0 0 28px;
+  margin:0 0 26px;
   color:var(--muted);
   font-size:14.5px;
 }
@@ -189,18 +231,6 @@ h1{
   padding:20px;
   background:#fff;
 }
-.avatar{
-  width:56px;
-  height:56px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  font-weight:700;
-  color:#fff;
-  background:var(--accent);
-  margin-bottom:16px;
-}
 .about-card ul{
   list-style:none;
   margin:0;
@@ -221,42 +251,41 @@ h1{
   color:var(--muted);
 }
 
-/* 技能 */
-.skill-grid{
+/* 技能分组 */
+.skill-groups{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:16px;
 }
-.skill-card{
+.skill-group{
   border:1px solid var(--border);
   border-radius:var(--radius);
   padding:18px;
   background:#fff;
 }
-.skill-head{
+.skill-group h3{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  gap:8px;
+  margin:0 0 12px;
   font-size:14.5px;
   font-weight:600;
 }
-.skill-head em{
-  color:var(--muted);
-  font-style:normal;
-  font-size:13px;
-}
-.bar{
-  height:6px;
-  margin-top:12px;
-  border-radius:99px;
-  background:#f3f4f6;
-  overflow:hidden;
-}
-.bar i{
-  display:block;
-  height:100%;
-  border-radius:99px;
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
   background:var(--accent);
+  flex-shrink:0;
+}
+.dot.gray{
+  background:#9ca3af;
+}
+.dot.light{
+  background:#d1d5db;
+}
+.skill-group .tag-row{
+  margin-bottom:0;
 }
 
 /* 项目 */
@@ -289,19 +318,12 @@ h1{
   color:var(--muted);
   font-size:14px;
 }
-.tags{
+.proj .tags{
   display:flex;
   flex-wrap:wrap;
   gap:6px;
   margin-top:auto;
   padding-top:6px;
-}
-.tag{
-  font-size:12px;
-  padding:3px 9px;
-  border-radius:99px;
-  background:#f3f4f6;
-  color:#4b5563;
 }
 .proj-link{
   font-size:13.5px;
@@ -317,23 +339,28 @@ h1{
   text-align:center;
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:44px 24px;
+  padding:40px 24px;
   background:#fff;
 }
 .contact-card h3{
   margin:0 0 10px;
-  font-size:1.3rem;
+  font-size:1.25rem;
 }
 .contact-card p{
-  margin:0 0 22px;
+  margin:0 0 20px;
   color:var(--muted);
   font-size:14.5px;
+}
+.contact-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
 }
 
 /* 页脚 */
 .footer{
-  margin-top:24px;
-  padding:28px 0 36px;
+  padding:26px 0 34px;
   border-top:1px solid var(--border);
   text-align:center;
   color:var(--muted);
@@ -344,6 +371,17 @@ h1{
 @media (max-width:760px){
   .about-grid{
     grid-template-columns:1fr;
+  }
+}
+@media (max-width:640px){
+  .hero-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .avatar{
+    width:88px;
+    height:88px;
   }
 }
 @media (max-width:680px){
@@ -370,11 +408,8 @@ h1{
   .links a{
     padding:10px 12px;
   }
-  .nav-inner{
-    position:relative;
-  }
   .hero{
-    padding-top:64px;
+    padding-top:56px;
   }
 }
 
@@ -388,7 +423,7 @@ h1{
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="logo" href="#home">张三</a>
+    <a class="logo" href="#home">羸弱喵</a>
     <nav class="links" id="links">
       <a href="#about">关于</a>
       <a href="#skills">技能</a>
@@ -400,25 +435,37 @@ h1{
 </header>
 
 <main>
+  <!-- 首屏：头像 + 标签 -->
   <section class="hero" id="home">
-    <div class="container">
-      <p class="eyebrow">你好，我是张三</p>
-      <h1>前端开发工程师</h1>
-      <p class="hero-desc">
-        专注于 Web 前端与界面设计，喜欢用简洁的代码和清晰的交互解决实际问题。
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projects">查看项目</a>
-        <a class="btn btn-ghost" href="#contact">联系我</a>
+    <div class="container hero-inner">
+      <div class="avatar">
+        <!-- 把 avatar.jpg 换成你的头像图片即可；没有图片会自动显示文字头像 -->
+        <img src="avatar.jpg" alt="羸弱喵的头像"
+             onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='grid';">
+        <span id="avatarFallback" class="avatar-fallback">张</span>
       </div>
-      <div class="socials">
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a href="#" target="_blank" rel="noopener">掘金</a>
-        <a href="mailto:hello@example.com">hello@example.com</a>
+
+      <div class="hero-text">
+        <p class="eyebrow">你好，我是</p>
+        <h1>羸弱喵</h1>
+        <p class="hero-desc">
+          计算机科学与技术专业大二学生，正在学习前端开发，喜欢把想法做成能用的网页。
+        </p>
+        <div class="tag-row">
+          <span class="tag accent">计算机科学与技术</span>
+          <span class="tag accent">大二</span>
+          <span class="tag accent">前端方向</span>
+          <span class="tag accent">正在学 React</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">看看我的项目</a>
+          <a class="btn btn-ghost" href="#contact">联系我</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 关于 -->
   <section class="section" id="about">
     <div class="container">
       <h2 class="section-title">关于我</h2>
@@ -426,22 +473,23 @@ h1{
       <div class="about-grid">
         <div class="about-text">
           <p>
-            我是 <strong>张三</strong>，有 3 年前端开发经验，主要使用
-            <strong>React / Vue</strong> 构建中后台与用户端产品。
+            我是 <strong>羸弱喵</strong>，目前就读于 <strong>XX 大学</strong> 计算机科学与技术专业，
+            大二在读，方向是前端开发。
           </p>
           <p>
-            我关注的不只是页面好不好看，也在意加载速度、可维护性和交互细节。
+            从大一开始接触 HTML / CSS，后来慢慢学 JavaScript 和 React，
+            现在主要在做课程项目和自己的小作品，也在尝试参与开源。
           </p>
           <p>
-            工作之外喜欢写技术笔记、参与开源，偶尔做一些小工具。
+            除了写代码，我也喜欢摄影、打羽毛球，偶尔在博客里记录学习笔记。
           </p>
         </div>
         <aside class="about-card">
-          <div class="avatar">张</div>
           <ul>
-            <li><span>城市</span> 上海</li>
-            <li><span>职位</span> 前端工程师</li>
-            <li><span>方向</span> Web / 设计系统</li>
+            <li><span>学校</span> XX 大学</li>
+            <li><span>专业</span> 计算机科学与技术</li>
+            <li><span>年级</span> 大二</li>
+            <li><span>方向</span> 前端开发</li>
             <li><span>邮箱</span> hello@example.com</li>
           </ul>
         </aside>
@@ -449,65 +497,78 @@ h1{
     </div>
   </section>
 
+  <!-- 技能：用标签分组，适合学生 -->
   <section class="section" id="skills">
     <div class="container">
-      <h2 class="section-title">技能</h2>
-      <p class="section-sub">常用技术栈</p>
-      <div class="skill-grid">
-        <div class="skill-card">
-          <div class="skill-head"><span>JavaScript / TypeScript</span><em>熟练</em></div>
-          <div class="bar"><i style="width:92%"></i></div>
+      <h2 class="section-title">技能与学习</h2>
+      <p class="section-sub">按目前掌握的程度分组</p>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3><span class="dot"></span>正在学</h3>
+          <div class="tag-row">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Git</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-head"><span>React / Vue</span><em>熟练</em></div>
-          <div class="bar"><i style="width:88%"></i></div>
+        <div class="skill-group">
+          <h3><span class="dot gray"></span>已经会用</h3>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Vue</span>
+            <span class="tag">Python</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-head"><span>CSS / 响应式布局</span><em>熟练</em></div>
-          <div class="bar"><i style="width:86%"></i></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-head"><span>Node.js / 工程化</span><em>熟悉</em></div>
-          <div class="bar"><i style="width:76%"></i></div>
+        <div class="skill-group">
+          <h3><span class="dot light"></span>想学</h3>
+          <div class="tag-row">
+            <span class="tag">Next.js</span>
+            <span class="tag">Figma</span>
+            <span class="tag">算法与数据结构</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 项目 -->
   <section class="section" id="projects">
     <div class="container">
       <h2 class="section-title">项目</h2>
-      <p class="section-sub">部分作品</p>
+      <p class="section-sub">课程作业与个人小作品</p>
       <div class="proj-grid">
         <article class="proj">
-          <h3>数据可视化看板</h3>
-          <p>基于 React + ECharts 的实时监控平台，支持自定义图表布局与主题切换。</p>
-          <div class="tags">
-            <span class="tag">React</span>
-            <span class="tag">ECharts</span>
-            <span class="tag">TypeScript</span>
-          </div>
-          <a class="proj-link" href="#" target="_blank" rel="noopener">查看详情 →</a>
-        </article>
-
-        <article class="proj">
-          <h3>组件库 Design Kit</h3>
-          <p>内部 UI 组件库，包含基础组件与设计 Token，服务多条业务线。</p>
+          <h3>校园二手交易平台</h3>
+          <p>课程小组项目，负责前端页面与登录注册流程，支持商品发布和搜索筛选。</p>
           <div class="tags">
             <span class="tag">Vue 3</span>
             <span class="tag">Vite</span>
-            <span class="tag">Storybook</span>
+            <span class="tag">Element Plus</span>
           </div>
           <a class="proj-link" href="#" target="_blank" rel="noopener">查看详情 →</a>
         </article>
 
         <article class="proj">
-          <h3>个人效率工具集</h3>
-          <p>聚合待办、番茄钟与笔记的轻量应用，支持 PWA 离线使用。</p>
+          <h3>课程表小工具</h3>
+          <p>把课表数据做成可拖拽的周视图，支持导出图片，方便发到班群。</p>
           <div class="tags">
-            <span class="tag">PWA</span>
-            <span class="tag">IndexedDB</span>
-            <span class="tag">Tailwind</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">CSS</span>
+            <span class="tag">localStorage</span>
+          </div>
+          <a class="proj-link" href="#" target="_blank" rel="noopener">查看详情 →</a>
+        </article>
+
+        <article class="proj">
+          <h3>个人博客</h3>
+          <p>记录学习笔记和踩坑总结，支持标签分类与暗色模式。</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Markdown</span>
+            <span class="tag">GitHub Pages</span>
           </div>
           <a class="proj-link" href="#" target="_blank" rel="noopener">查看详情 →</a>
         </article>
@@ -515,12 +576,17 @@ h1{
     </div>
   </section>
 
+  <!-- 联系 -->
   <section class="section" id="contact">
     <div class="container">
       <div class="contact-card">
-        <h3>有想法？来聊聊吧</h3>
-        <p>合作机会、技术交流，或者只是打个招呼，都欢迎联系我。</p>
-        <a class="btn btn-primary" href="mailto:hello@example.com">发送邮件</a>
+        <h3>欢迎交流</h3>
+        <p>学习上的问题、项目合作，或者只是想打个招呼，都可以联系我。</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:hello@example.com">发邮件</a>
+          <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">博客</a>
+        </div>
       </div>
     </div>
   </section>
@@ -528,7 +594,7 @@ h1{
 
 <footer class="footer">
   <div class="container">
-    © 2025 张三 · 个人主页
+    ©  羸弱喵 · 个人主页
   </div>
 </footer>
 
